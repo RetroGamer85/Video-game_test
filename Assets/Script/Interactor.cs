@@ -9,6 +9,9 @@ public class Interactor : MonoBehaviour
     // Distance maximale (en mètres) pour pouvoir interagir.
     public float distance = 2.5f;
 
+    // Epaisseur de la zone de détection (en mètres)
+    public float radius = 0.25f;
+
     //L'objet Player (qui aura le PlayerInventory)
     public GameObject player;
 
@@ -30,12 +33,11 @@ public class Interactor : MonoBehaviour
 
         //Raycast renvoie "vrai" si le rayon touche un collider
         //"hit" contient alors les infos sur ce qu'on a touché.
-        if (Physics.Raycast(ray, out RaycastHit hit, distance))
+       if (Physics.SphereCast(ray, radius, out RaycastHit hit, distance))
         {
             // On cherche un Interactable sur l'objet touché ou sur un 
             // de ses parents (pour la porte : on touche le cube, mais le script sera sur le pivot, qui est son parent)
             current = hit.collider.GetComponentInParent<Interactable>();
-            Debug.Log("Le rayon touche : " + hit.collider.name);
         }
 
         // --- 2. Appui sur E ---
@@ -58,23 +60,30 @@ public class Interactor : MonoBehaviour
     // OnGUI : façon très simple d'écrire du texte à l'écran sans créer d'interface. Parfait pour tester. On fera plus joli plus tard
     void OnGUI()
     {
-        // Style du texte : centré, blanc, taille 24
+        // Petit viseur au centre de l'écran
+        GUI.Label(new Rect(Screen.width / 2 - 5, Screen.height / 2 - 12, 20, 24), "+");
+
+        // Style du texte : centré, taille proportionnelle à l'écran
         GUIStyle style = new GUIStyle(GUI.skin.label);
         style.alignment = TextAnchor.MiddleCenter;
-        style.fontSize = 24;
-        style.normal.textColor = Color.white;
+        style.fontSize = Screen.height / 25;
 
-        // En bas de l'écran : le texte "[E] ... " de l'objet regardé
-        Rect zoneBas = new Rect(0, Screen.height * 0.75f, Screen.width, 40);
+        // En bas de l'écran : le texte "[E] ..." de l'objet regardé
+        Rect zoneBas = new Rect(0, Screen.height * 0.75f, Screen.width, Screen.height / 15);
         if (current != null)
         {
+            // Ombre noire décalée de 2 pixels, puis texte blanc par-dessus
+            style.normal.textColor = Color.black;
+            GUI.Label(new Rect(zoneBas.x + 2, zoneBas.y + 2, zoneBas.width, zoneBas.height), current.GetPrompt(), style);
+            style.normal.textColor = Color.white;
             GUI.Label(zoneBas, current.GetPrompt(), style);
         }
 
         // Un peu plus haut : le message temporaire
-        Rect zoneMessage = new Rect(0, Screen.height * 0.65f, Screen.width, 40);
+        Rect zoneMessage = new Rect(0, Screen.height * 0.65f, Screen.width, Screen.height / 15);
         if (messageTimer > 0f)
         {
+            style.normal.textColor = Color.white;
             GUI.Label(zoneMessage, message, style);
         }
     }
