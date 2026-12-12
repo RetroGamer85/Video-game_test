@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// A mettre sur un objet CLE
+ //mettre sur un objet CLE
 // ": Interactable" (au lieu de "MonoBehaviour") = ce script reprend tout ce qu'il y a dans "Interactable" : le texte "prompt", GetPrompt(), et l'Interactor saura le détecter
 public class KeyPickup : Interactable
 {
@@ -17,7 +17,7 @@ public class KeyPickup : Interactable
         PlayerInventory inventory = player.GetComponent<PlayerInventory>();
 
         // Sécurité : si on a oublié l'inventaire, on ne fait rien 
-        // (sinon Unity afficherait une erreur)
+       // (sinon Unity afficherait une erreur)
         if (inventory == null) return;
 
         // On ajoute la clé et on prévient le joueur

@@ -19,8 +19,8 @@ public class Interactor : MonoBehaviour
     Interactable current;
 
     //Petit message temporaire (ex : "C'est fermé à clé !")
-    //"static" = un seul message partagé : n'importe quel script
-    // peut l'afficher avec Interactor.ShowMessage("...")
+   //"static" = un seul message partagé : n'importe quel script
+  // peut l'afficher avec Interactor.ShowMessage("...")
     static string message = "";
     static float messageTimer = 0f;
 
@@ -32,7 +32,7 @@ public class Interactor : MonoBehaviour
         Ray ray = new Ray(transform.position, transform.forward);
 
         //Raycast renvoie "vrai" si le rayon touche un collider
-        //"hit" contient alors les infos sur ce qu'on a touché.
+       //"hit" contient alors les infos sur ce qu'on a touché.
        if (Physics.SphereCast(ray, radius, out RaycastHit hit, distance))
         {
             // On cherche un Interactable sur l'objet touché ou sur un 
