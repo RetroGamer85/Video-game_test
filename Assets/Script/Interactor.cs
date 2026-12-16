@@ -26,6 +26,13 @@ public class Interactor : MonoBehaviour
 
     void Update()
     {
+        //pendant la lecture, ou à l'image ou on vient de fermer, l'Interactor ne fait rien "||" veut dire "OU"
+        if (NoteReader.isReading || Time.frameCount == NoteReader.closedFrame)
+        {
+            current = null; // cache aussi le texte "[E] Lire" derrière la fenêtre
+            return;
+        }
+
         // --- 1. Lancer le rayon devant la caméra ---
         current = null;
         // Le rayon part de la caméra et va vers l'avant.
