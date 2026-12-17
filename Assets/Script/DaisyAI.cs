@@ -18,7 +18,7 @@ public class DaisyAI : MonoBehaviour
     public float senseDistance = 2f; // en dessous : elle te "sent", même de dos
     public float chaseSpeed = 3.5f; // vitesse de  poursuite (m/s)
     public float loseTime = 3f; // secondes sans te voir avant d'abandonner
-
+    public float catchDistance = 1.3f; // elle t'attrape (m)
 
     NavMeshAgent agent; // le "GPS" de Daisy
     int currentPoint = 0; // le numéro du point visé en ce moment
@@ -38,6 +38,9 @@ public class DaisyAI : MonoBehaviour
 
     void Update()
     {
+        // Partie finie : Daisy ne fait plus rien .
+        if (GameOver.isOver) return;
+
         // --- 1. Est-ce qu'elle te voit en ce moment ? ---
         if (CanSeePlayer())
         {
@@ -107,6 +110,14 @@ public class DaisyAI : MonoBehaviour
         agent.speed = chaseSpeed;
         // On met à jour la destination à chaque image : elle te suit à la trace
         agent.SetDestination(player.position);
+
+        // Assez près ? Elle t'attrape
+        // Vector3.Distance = la distance entre dex positions 
+        if (Vector3.Distance(transform.position, player.position) < catchDistance)
+        {
+            agent.isStopped = true; // elle s'arrête net
+            GameOver.Trigger();
+        }
     }
     // --- PATROUILLE ---
     void Patrol()

@@ -44,8 +44,8 @@ public class FirstPersonPlayer : MonoBehaviour
         // Ils valent "null" s'il n'y en a pas : dans ce cas on ne fait rien.
         if (Keyboard.current == null || Mouse.current == null) return;
 
-        //Pendant la lecture d'un document : pas de mouvement, pas de regard, pas de lampe. On sort tout de suite.
-        if (NoteReader.isReading) return;
+        // Pendant la lecture OU après l'attrape : on ne bouge plus 
+        if (NoteReader.isReading || GameOver.isOver) return;
 
         Look(); //tourner la tête avec la souris
         Move(); //se déplacer avec le clavier
