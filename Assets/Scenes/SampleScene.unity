@@ -621,6 +621,7 @@ MonoBehaviour:
   senseDistance: 2
   chaseSpeed: 3.5
   loseTime: 3
+  catchDistance: 1.3
 --- !u!195 &439135437
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1314,6 +1315,7 @@ GameObject:
   - component: {fileID: 1572489137}
   - component: {fileID: 1572489138}
   - component: {fileID: 1572489139}
+  - component: {fileID: 1572489140}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1485,6 +1487,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c205117cf0b40e41ab5bd609f0e7a0c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NoteReader
+--- !u!114 &1572489140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1572489131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 605ddb36b69594a40ab6e2e84e7ddb81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameOver
+  delay: 3
 --- !u!1 &1754115461
 GameObject:
   m_ObjectHideFlags: 0
