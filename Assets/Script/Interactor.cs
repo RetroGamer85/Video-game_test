@@ -27,7 +27,7 @@ public class Interactor : MonoBehaviour
     void Update()
     {
         //pendant la lecture, ou à l'image ou on vient de fermer, l'Interactor ne fait rien "||" veut dire "OU"
-        if (NoteReader.isReading || Time.frameCount == NoteReader.closedFrame)
+        if (NoteReader.isReading || PauseMenu.enPause || Time.frameCount == NoteReader.closedFrame)
         {
             current = null; // cache aussi le texte "[E] Lire" derrière la fenêtre
             return;

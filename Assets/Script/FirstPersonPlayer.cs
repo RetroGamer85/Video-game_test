@@ -45,7 +45,10 @@ public class FirstPersonPlayer : MonoBehaviour
         if (Keyboard.current == null || Mouse.current == null) return;
 
         // Pendant la lecture OU après l'attrape : on ne bouge plus 
-        if (NoteReader.isReading || GameOver.isOver) return;
+        if (NoteReader.isReading || GameOver.isOver || PauseMenu.enPause) return;
+
+        // Juste après la reprise : on ignore le "saut" de souris (2 images)
+        if (Time.frameCount <= PauseMenu.frameReprise + 2) return;
 
         Look(); //tourner la tête avec la souris
         Move(); //se déplacer avec le clavier
@@ -58,13 +61,7 @@ public class FirstPersonPlayer : MonoBehaviour
             flashlight.enabled = !flashlight.enabled;
             Debug.Log("F pressé, lampe allumée" + flashlight.enabled);
         }
-        // Touche Echap : libère la souris (utile pour quitter le jeu 
-       // dans l'éditeur Unity). A retirer dans le jeu final si besoin.
-        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
-        {
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-        }
+       
     }
 
     //---REGARDER AVEC LA SOURIS---

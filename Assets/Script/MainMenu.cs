@@ -3,6 +3,7 @@ using UnityEngine.UI;      //pour Button
 using UnityEngine.SceneManagement;// pour changer de scène
 using TMPro; // pour TPM_Text
 using UnityEngine.InputSystem; // pour Keyboard et Mouse
+using UnityEngine.EventSystems;   // pour choisir un bouton au clavier
 
 //Gère les boutons du menu principal
 public class MainMenu : MonoBehaviour
@@ -18,6 +19,7 @@ public class MainMenu : MonoBehaviour
     [Header("Écran titre")]
     public TMP_Text texteStart; // "Appuyez sur une touche"
     public GameObject groupeBoutons; // les 4 boutons
+    public GameObject premierBouton;   // le bouton choisi à l'ouverture
 
     bool menuOuvert = false; // les boutons sont-ils affichés ?
 
@@ -59,6 +61,7 @@ public class MainMenu : MonoBehaviour
             menuOuvert = true;
             texteStart.gameObject.SetActive(false);
             groupeBoutons.SetActive(true);
+            EventSystem.current.SetSelectedGameObject(premierBouton);
         }
     }
 

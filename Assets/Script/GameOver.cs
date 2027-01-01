@@ -1,65 +1,73 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.EventSystems;
 public class GameOver : MonoBehaviour
 {
-    // Vrai quand le joueur a été attrapé (partagé avec les autres scripts)
     public static bool isOver = false;
 
-    // Combien de secondes avant de recommencer 
-    public float delay = 3f;
+    [Header("Ecran de game over")]
+    public CanvasGroup ecranGameOver; // Panneau_GamerOver (avec un canva group)
+    public GameObject premierBouton; //Btn_Recommencer
+    public float dureeFondu = 1.5f; // durée de fondu au noir, en secondes
+    public string sceneMenu = "MenuPrincipal";
 
-    // le temps écoulé depuis l'attrape
+    //le temps écoulé depuis l'attrape
     static float timer = 0f;
+    bool boutonsActifs = false;
 
     void Start()
     {
-        // TRES IMPORTANT : les variables "static" survivent au chargement de la scène. Sans ces lignes, la partie recommencerait déjà "perdu"
+        // TRES IMPORTANT : les variables " static" survivent au chargement de la scène
+        // Sans ces lignes, la partie recommencerait déjà "perdu"
         isOver = false;
         timer = 0f;
+
+        // l'écran est caché et transparent au début 
+        ecranGameOver.alpha = 0f;
+        ecranGameOver.gameObject.SetActive(false);
     }
 
-    // Appelée par Daisy quand elle attrape le joueur
+    //Appelé par Daisy quand attrape le joueur
     public static void Trigger()
     {
-        if (isOver) return; // déjà attrapé : on ne recommence pas le compteur
+        if (isOver) return; //déjà attrapé: on ne recommence pas le compteur
         isOver = true;
         timer = 0f;
     }
 
-    
     void Update()
     {
         if (!isOver) return;
-
-        timer += Time.deltaTime;
-
-        if (timer >= delay)
+        //Premiere image après l'attrape : on allume l'écran (encore transparent)
+        if (!ecranGameOver.gameObject.activeSelf)
         {
-            // On recharge la scène actuelle, donc tout revient au début.
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            ecranGameOver.gameObject.SetActive(true);
+            ecranGameOver.interactable = false; // pas de click pendant le fondu
+        }
+
+        // le fondu : alpha va de 0 à 1 pendant "dureeFondu"
+        timer += Time.deltaTime;
+        ecranGameOver.alpha = Mathf.Clamp01(timer / dureeFondu);
+
+        // Fondu terminé : on active les boutons ( une seule fois )
+        if (timer >= dureeFondu && !boutonsActifs)
+        {
+            boutonsActifs = true;
+            ecranGameOver.interactable = true;
+            Cursor.lockState = CursorLockMode.None; // on rend la souris 
+            Cursor.visible = true;
+            EventSystem.current.SetSelectedGameObject(premierBouton);
         }
     }
 
-    private void OnGUI()
+    public void Recommencer()
     {
-        if (!isOver) return;
+        // On recharge la scène actuelle : tout reveint au début 
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
 
-        // Fondu : l'opacité monte de 0 à 1 pendant la 1er seconde 
-        // Clamp01 = on bloque la valeur entre 0 et 1
-        float alpha = Mathf.Clamp01(timer);
-
-        // Ecran noir de plus en plus opaque
-        GUI.color = new Color(0f, 0f, 0f, alpha);
-        GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture);
-
-        //Le message, en rouge sombre, qui apparait avec le fondu
-        GUI.color = new Color(0.6f, 0f, 0f, alpha);
-        GUIStyle style = new GUIStyle(GUI.skin.label);
-        style.alignment = TextAnchor.MiddleCenter;
-        style.fontSize = Screen.height / 15;
-        style.fontStyle = FontStyle.Bold;
-        GUI.Label(new Rect(0, 0, Screen.width, Screen.height), "Elle t'a trouvé...", style);
-
-        GUI.color = Color.white; // on remet la couleur normale
+    public void RetourMenu()
+    {
+        SceneManager.LoadScene(sceneMenu);
     }
 }
